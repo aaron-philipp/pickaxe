@@ -30,8 +30,11 @@ jobs:
     - name: Generate samples
       run: python -m pickaxe.generate_samples
 
-    - name: Run tests
-      run: pytest -v
+    - name: Generate test fixtures
+      run: python tests/generate_fixtures.py
+
+    - name: Run tests with coverage
+      run: pytest tests/ -v --cov=pickaxe --cov-report=term-missing
 
     - name: Test CLI
       run: |
